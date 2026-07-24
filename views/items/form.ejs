@@ -1,0 +1,44 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/">← Back to categories</a>
+
+<h1><%= title %></h1>
+
+<% if (errors && errors.length > 0) { %>
+  <ul class="error-list">
+    <% errors.forEach((error) => { %>
+      <li><%= error %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form method="POST" action="<%= action %>">
+  <label for="name">Item name</label>
+  <input type="text" id="name" name="name" value="<%= item.name || '' %>" required />
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="3"><%= item.description || '' %></textarea>
+
+  <label for="brand">Brand</label>
+  <input type="text" id="brand" name="brand" value="<%= item.brand || '' %>" />
+
+  <label for="price">Price ($)</label>
+  <input type="number" step="0.01" min="0" id="price" name="price" value="<%= item.price %>" required />
+
+  <label for="stock_quantity">Stock quantity</label>
+  <input type="number" step="1" min="0" id="stock_quantity" name="stock_quantity" value="<%= item.stock_quantity %>" required />
+
+  <label for="category_id">Category</label>
+  <select id="category_id" name="category_id" required>
+    <option value="" disabled <%= !item.category_id ? "selected" : "" %>>Choose a category...</option>
+    <% categories.forEach((category) => { %>
+      <option value="<%= category.id %>" <%= String(item.category_id) === String(category.id) ? "selected" : "" %>>
+        <%= category.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Save</button>
+</form>
+
+<%- include("../partials/footer") %>

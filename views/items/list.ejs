@@ -1,0 +1,39 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/">← Back to categories</a>
+
+<h1>All Items</h1>
+
+<% if (items.length === 0) { %>
+  <p class="empty-state">No items yet. <a href="/items/new">Add the first one</a>.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Brand</th>
+        <th>Price</th>
+        <th>In stock</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach((item) => { %>
+        <tr>
+          <td><a href="/items/<%= item.id %>"><%= item.name %></a></td>
+          <td><a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></td>
+          <td><%= item.brand || "—" %></td>
+          <td>$<%= Number(item.price).toFixed(2) %></td>
+          <td><%= item.stock_quantity %></td>
+          <td class="table-actions">
+            <a href="/items/<%= item.id %>/edit">Edit</a>
+            <a href="/items/<%= item.id %>/delete" class="danger-link">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include("../partials/footer") %>

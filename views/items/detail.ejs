@@ -1,0 +1,27 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/categories/<%= item.category_id %>">← Back to <%= item.category_name %></a>
+
+<h1><%= item.name %></h1>
+<p class="subtitle">Category: <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></p>
+
+<div class="detail-card">
+  <% if (item.description) { %>
+    <p><%= item.description %></p>
+  <% } %>
+  <dl class="detail-list">
+    <dt>Brand</dt>
+    <dd><%= item.brand || "—" %></dd>
+    <dt>Price</dt>
+    <dd>$<%= Number(item.price).toFixed(2) %></dd>
+    <dt>Stock quantity</dt>
+    <dd><%= item.stock_quantity %></dd>
+  </dl>
+</div>
+
+<div class="card-actions">
+  <a href="/items/<%= item.id %>/edit">Edit item</a>
+  <a href="/items/<%= item.id %>/delete" class="danger-link">Delete item</a>
+</div>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,25 @@
+<%- include("partials/header") %>
+
+<h1>Categories</h1>
+
+<% if (categories.length === 0) { %>
+  <p class="empty-state">No categories yet. <a href="/categories/new">Create the first one</a>.</p>
+<% } else { %>
+  <ul class="card-list">
+    <% categories.forEach((category) => { %>
+      <li class="card">
+        <a class="card-title" href="/categories/<%= category.id %>"><%= category.name %></a>
+        <% if (category.description) { %>
+          <p class="card-description"><%= category.description %></p>
+        <% } %>
+        <div class="card-actions">
+          <a href="/categories/<%= category.id %>">View items</a>
+          <a href="/categories/<%= category.id %>/edit">Edit</a>
+          <a href="/categories/<%= category.id %>/delete" class="danger-link">Delete</a>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include("partials/footer") %>

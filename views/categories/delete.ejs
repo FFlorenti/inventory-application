@@ -1,0 +1,25 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/categories/<%= category.id %>">← Back to category</a>
+
+<h1>Delete "<%= category.name %>"?</h1>
+
+<% if (error) { %>
+  <p class="error-box"><%= error %></p>
+<% } else if (itemCount > 0) { %>
+  <p class="error-box">
+    This category still has <%= itemCount %> item(s) in it.
+    You'll need to delete or reassign them before this category can be removed.
+  </p>
+<% } else { %>
+  <p>This action cannot be undone.</p>
+<% } %>
+
+<form method="POST" action="/categories/<%= category.id %>/delete">
+  <button type="submit" class="danger-button" <%= itemCount > 0 ? "disabled" : "" %>>
+    Yes, delete this category
+  </button>
+  <a class="cancel-link" href="/categories/<%= category.id %>">Cancel</a>
+</form>
+
+<%- include("../partials/footer") %>
